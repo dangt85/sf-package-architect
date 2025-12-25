@@ -1,0 +1,77 @@
+/**
+ * Presentational Component Styles
+ *
+ * Rich visual styling for the account card.
+ * Follows Lightning Design System patterns.
+ */
+
+.account-card {
+  height: 100%;
+}
+
+.slds-card__header-link {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 0;
+}
+
+.slds-card__header-link:hover {
+  text-decoration: underline;
+  color: var(--lwc-colorTextLink, #0176d3);
+}
+
+.slds-card__header-link:focus {
+  outline: 1px dotted;
+  outline-offset: 2px;
+}
+
+/* Stat boxes for summary metrics */
+.stat-box {
+  background: var(--lwc-colorBackgroundAlt, #f3f3f3);
+  border-radius: 0.25rem;
+  padding: 0.75rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--lwc-colorTextDefault, #181818);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--lwc-colorTextWeak, #706e6b);
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.0625rem;
+}
+
+/* Form elements in edit mode */
+.slds-form {
+  padding: 0;
+}
+
+/* Footer button spacing */
+.slds-card__footer {
+  padding: 0.75rem 1rem;
+}
+
+/* Ensure proper spacing for status badge */
+.slds-form-element__control .slds-badge {
+  display: inline-flex;
+}
+
+/* Accessibility: ensure focus indicators are visible */
+button:focus,
+lightning-button:focus,
+lightning-button-icon:focus {
+  outline: 2px solid var(--lwc-colorBorderButtonFocused, #0176d3);
+  outline-offset: 2px;
+}

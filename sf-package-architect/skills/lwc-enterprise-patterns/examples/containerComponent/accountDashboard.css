@@ -1,0 +1,16 @@
+/**
+ * Container Component Styles
+ *
+ * Minimal styles for layout and spacing.
+ * Most visual styling is in presentational components.
+ */
+
+.account-dashboard {
+  padding: 1rem;
+  min-height: 400px;
+}
+
+/* Ensure loading spinner is centered */
+.slds-is-relative {
+  min-height: 200px;
+}

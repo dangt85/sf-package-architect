@@ -1,0 +1,167 @@
+<!--
+  Presentational Component Template
+
+  Rich UI template focused on rendering the account data.
+  No data fetching - all data comes from @api properties.
+  Dispatches events for all user interactions.
+-->
+<template>
+  <article class="slds-card account-card">
+    <!-- Card Header -->
+    <div class="slds-card__header slds-grid">
+      <header class="slds-media slds-media_center slds-has-flexi-truncate">
+        <div class="slds-media__figure">
+          <lightning-icon
+            icon-name="standard:account"
+            alternative-text="Account"
+            size="small">
+          </lightning-icon>
+        </div>
+
+        <div class="slds-media__body">
+          <h2 class="slds-card__header-title">
+            <button
+              class="slds-card__header-link slds-truncate"
+              title={accountName}
+              onclick={handleNameClick}
+              aria-label={accountName}>
+              <span>{accountName}</span>
+            </button>
+          </h2>
+        </div>
+
+        <div class="slds-no-flex">
+          <lightning-button-icon
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            title="Refresh account data"
+            onclick={handleRefresh}
+            variant="bare"
+            class="slds-m-left_xx-small">
+          </lightning-button-icon>
+        </div>
+      </header>
+    </div>
+
+    <!-- Card Body -->
+    <div class="slds-card__body slds-card__body_inner">
+      <template if:true={hasAccount}>
+        <!-- Display Mode -->
+        <template if:false={isEditing}>
+          <!-- Account Status -->
+          <div class="slds-form-element slds-m-bottom_medium">
+            <label class="slds-form-element__label">Status</label>
+            <div class="slds-form-element__control">
+              <span class={statusBadgeClass}>
+                {account.Status__c}
+              </span>
+            </div>
+          </div>
+
+          <!-- Annual Revenue -->
+          <div class="slds-form-element slds-m-bottom_medium">
+            <label class="slds-form-element__label">Annual Revenue</label>
+            <div class="slds-form-element__control">
+              <span class="slds-text-heading_small">
+                {account.displayRevenue}
+              </span>
+            </div>
+          </div>
+
+          <!-- Summary Statistics -->
+          <template if:true={hasSummary}>
+            <div class="slds-grid slds-wrap slds-gutters_xx-small slds-m-top_medium">
+              <!-- Total Opportunities -->
+              <div class="slds-col slds-size_1-of-2">
+                <div class="stat-box">
+                  <div class="stat-value">{summary.totalOpportunities}</div>
+                  <div class="stat-label">Total Opportunities</div>
+                </div>
+              </div>
+
+              <!-- Open Opportunities -->
+              <div class="slds-col slds-size_1-of-2">
+                <div class="stat-box">
+                  <div class="stat-value">{summary.openOpportunities}</div>
+                  <div class="stat-label">Open</div>
+                </div>
+              </div>
+
+              <!-- Win Rate -->
+              <div class="slds-col slds-size_1-of-2">
+                <div class="stat-box">
+                  <div class="stat-value">{formattedWinRate}</div>
+                  <div class="stat-label">Win Rate</div>
+                </div>
+              </div>
+
+              <!-- Total Value -->
+              <div class="slds-col slds-size_1-of-2">
+                <div class="stat-box">
+                  <div class="stat-value">{summary.totalValue}</div>
+                  <div class="stat-label">Total Value</div>
+                </div>
+              </div>
+            </div>
+          </template>
+        </template>
+
+        <!-- Edit Mode -->
+        <template if:true={isEditing}>
+          <div class="slds-form" role="form">
+            <!-- Status Picklist -->
+            <lightning-combobox
+              name="status"
+              label="Status"
+              value={selectedStatus}
+              options={statusOptions}
+              onchange={handleStatusChange}
+              placeholder="Select Status"
+              required>
+            </lightning-combobox>
+          </div>
+        </template>
+
+      </template>
+
+      <!-- No Account Data -->
+      <template if:false={hasAccount}>
+        <div class="slds-text-align_center slds-m-vertical_medium">
+          <p class="slds-text-color_weak">No account data available</p>
+        </div>
+      </template>
+    </div>
+
+    <!-- Card Footer with Actions -->
+    <footer class="slds-card__footer">
+      <template if:false={isEditing}>
+        <lightning-button
+          variant="neutral"
+          label="Edit Status"
+          title="Edit account status"
+          onclick={handleEdit}
+          icon-name="utility:edit"
+          disabled={hasAccount}>
+        </lightning-button>
+      </template>
+
+      <template if:true={isEditing}>
+        <div class="slds-grid slds-grid_align-spread">
+          <lightning-button
+            variant="neutral"
+            label="Cancel"
+            title="Cancel editing"
+            onclick={handleCancel}>
+          </lightning-button>
+
+          <lightning-button
+            variant="brand"
+            label="Save"
+            title="Save changes"
+            onclick={handleSave}>
+          </lightning-button>
+        </div>
+      </template>
+    </footer>
+  </article>
+</template>

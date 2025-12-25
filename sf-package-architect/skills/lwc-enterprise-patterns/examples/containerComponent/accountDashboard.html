@@ -1,0 +1,64 @@
+<!--
+  Container Component Template
+
+  This template is intentionally minimal - the container delegates
+  rendering to presentational components (accountCard, opportunityList).
+
+  The container focuses on:
+  - Loading states
+  - Error states
+  - Passing data to presentational components
+  - Handling events from presentational components
+-->
+<template>
+  <div class="account-dashboard">
+    <!-- Loading state -->
+    <template if:true={isLoading}>
+      <div class="slds-is-relative slds-m-around_medium">
+        <lightning-spinner
+          alternative-text="Loading dashboard"
+          size="medium">
+        </lightning-spinner>
+      </div>
+    </template>
+
+    <!-- Error state -->
+    <template if:true={error}>
+      <div class="slds-m-around_medium">
+        <c-error-panel
+          title="Unable to load dashboard"
+          message={error}
+          onretry={refresh}>
+        </c-error-panel>
+      </div>
+    </template>
+
+    <!-- Loaded state - delegate to presentational components -->
+    <template if:false={isLoading}>
+      <template if:false={error}>
+        <div class="slds-grid slds-wrap slds-gutters">
+
+          <!-- Account Card - Presentational Component -->
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <c-account-card
+              account={account}
+              summary={accountSummary}
+              onstatusupdate={handleStatusUpdate}>
+            </c-account-card>
+          </div>
+
+          <!-- Opportunity List - Presentational Component -->
+          <div class="slds-col slds-size_1-of-1">
+            <c-opportunity-list
+              opportunities={filteredOpportunities}
+              selected-filter={selectedFilter}
+              onfilterchange={handleFilterChange}
+              onopportunityselected={handleOpportunitySelected}>
+            </c-opportunity-list>
+          </div>
+
+        </div>
+      </template>
+    </template>
+  </div>
+</template>
