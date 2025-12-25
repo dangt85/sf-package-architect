@@ -1,0 +1,20 @@
+# Claude Code Settings (user-specific)
+.claude/*.local.md
+
+# Node modules (if any scripts use Node)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
