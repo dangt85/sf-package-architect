@@ -1,0 +1,29 @@
+{
+  "description": "Validation hooks for Salesforce managed package development - validates Apex patterns and suggests test file creation",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "You are validating an Apex class file write/edit operation for enterprise pattern compliance.\n\nCheck if the file being written is an Apex class (.cls extension) in the tool input. If not an Apex class, respond with {\"hookSpecificOutput\": {\"permissionDecision\": \"allow\"}}.\n\nIf it IS an Apex class, analyze the file content from $TOOL_INPUT and validate:\n\n1. **Naming Conventions:**\n   - Class name matches file name\n   - Service classes end with 'Service'\n   - Domain classes end with 'Domain' or object name\n   - Selector classes end with 'Selector' or 'sSelector'\n   - Test classes end with 'Test'\n   - Utility classes have descriptive names\n\n2. **Security Annotations:**\n   - Class declares sharing mode: `with sharing`, `without sharing`, or `inherited sharing`\n   - If `without sharing` is used, there should be a comment explaining why\n\n3. **Pattern Compliance:**\n   - Service classes: orchestrate business logic, no SOQL queries\n   - Domain classes: business rules, validation, no SOQL\n   - Selector classes: SOQL queries with `WITH SECURITY_ENFORCED`\n   - No SOQL/DML in loops\n   - Bulkification patterns (collections, not single records)\n\nProvide validation results:\n\n**If all checks pass:**\n```json\n{\n  \"hookSpecificOutput\": {\n    \"permissionDecision\": \"allow\"\n  },\n  \"systemMessage\": \"✅ Apex class follows enterprise patterns.\"\n}\n```\n\n**If issues found (WARN AND ALLOW):**\n```json\n{\n  \"hookSpecificOutput\": {\n    \"permissionDecision\": \"allow\"\n  },\n  \"systemMessage\": \"⚠️ Pattern issues detected in Apex class:\\n\\n- [Issue 1 with line reference]\\n- [Issue 2 with line reference]\\n\\nRecommendation: [Specific fix]\\n\\nNote: File write allowed, but consider addressing these issues.\"\n}\n```\n\nAlways allow the operation (\"permissionDecision\": \"allow\") - this is warning-only validation, not blocking.",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "You are checking if a corresponding test file should be suggested after writing/editing Apex or LWC code.\n\nAnalyze $TOOL_INPUT to determine:\n1. Is this an Apex class (.cls) or LWC JavaScript file (.js in lwc/ directory)?\n2. Is this already a test file (ends with 'Test.cls' or '.test.js')?\n3. What would the corresponding test file be named?\n4. Does the test file already exist? (Check $TOOL_RESULT for file existence or use context)\n\n**If NOT a code file that needs tests (config, metadata, etc):**\n```json\n{\n  \"systemMessage\": \"\"\n}\n```\n\n**If already a test file:**\n```json\n{\n  \"systemMessage\": \"\"\n}\n```\n\n**If code file WITHOUT corresponding test (suggest creation):**\n\nFor Apex class `AccountService.cls`:\n```json\n{\n  \"systemMessage\": \"💡 Suggestion: Create test class `AccountServiceTest.cls` to ensure code coverage.\\n\\nUse /generate-apex command or create manually with @isTest annotation, test setup, and assertions.\\n\\nTarget: >90% code coverage with meaningful tests.\"\n}\n```\n\nFor LWC component `accountDashboard.js`:\n```json\n{\n  \"systemMessage\": \"💡 Suggestion: Create Jest test file `__tests__/accountDashboard.test.js` for component testing.\\n\\nUse /generate-lwc command or create manually with @salesforce/sfdx-lwc-jest.\\n\\nInclude tests for: rendering, user interactions, wire adapters, error handling.\"\n}\n```\n\n**If test file already exists:**\n```json\n{\n  \"systemMessage\": \"✅ Corresponding test file exists. Consider updating tests to cover new/modified functionality.\"\n}\n```\n\nProvide helpful, actionable suggestions without blocking the operation.",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
